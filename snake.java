@@ -51,56 +51,26 @@ class JPDemo extends JPanel implements ActionListener,KeyListener
 		x[4]=40;  y[4]=100;
 		setBackground(Color.black);
 		
-		img11=new ImageIcon("dotg.png");
-		img12=new ImageIcon("dotp.png");
-		dotg=img11.getImage();
-		dotp=img12.getImage();
-			
-		img2=new ImageIcon("head.jpg");
-		head=img2.getImage();
-		
-		img31=new ImageIcon("food1.jpg");
-		food1=img31.getImage();
-		img32=new ImageIcon("food2.jpg");
-		food2=img32.getImage();
-		img33=new ImageIcon("food3.jpg");
-		food3=img33.getImage();
-		img34=new ImageIcon("food4.jpg");
-		food4=img34.getImage();
-		img35=new ImageIcon("food5.jpg");
-		food5=img35.getImage();
-		img36=new ImageIcon("food6.jpg");
-		food6=img36.getImage();
-		img37=new ImageIcon("food7.jpg");
-		food7=img37.getImage();
-		img38=new ImageIcon("food8.jpg");
-		food8=img38.getImage();
-		img39=new ImageIcon("food9.jpg");
-		food9=img39.getImage();
-		img40=new ImageIcon("food10.jpg");
-		food10=img40.getImage();
-		
-		
-		
-		img4=new ImageIcon("border2.png");
-		border=img4.getImage();
-		img41=new ImageIcon("border.png");
-		borderout=img41.getImage();
-		
-		img51=new ImageIcon("bgsnake2.jpg");
-		bgsnake1=img51.getImage();
-		
-		img52=new ImageIcon("bgsnake6.jpg");
-		bgsnake2=img52.getImage();
-		
-		gif1=new ImageIcon("out1.gif");
-		out1=gif1.getImage();
-		
-		gif2=new ImageIcon("out2.gif");
-		out2=gif2.getImage();
-		
-		gif3=new ImageIcon("out3.gif");
-		out3=gif3.getImage();
+		dotg = loadImage("dotg.png");
+		dotp = loadImage("dotp.png");
+		head = loadImage("head.jpg");
+		food1 = loadImage("food1.jpg");
+		food2 = loadImage("food2.jpg");
+		food3 = loadImage("food3.jpg");
+		food4 = loadImage("food4.jpg");
+		food5 = loadImage("food5.jpg");
+		food6 = loadImage("food6.jpg");
+		food7 = loadImage("food7.jpg");
+		food8 = loadImage("food8.jpg");
+		food9 = loadImage("food9.jpg");
+		food10 = loadImage("food10.jpg");
+		border = loadImage("border2.png");
+		borderout = loadImage("border.png");
+		bgsnake1 = loadImage("bgsnake2.jpg");
+		bgsnake2 = loadImage("bgsnake6.jpg");
+		out1 = loadImage("out1.gif");
+		out2 = loadImage("out2.gif");
+		out3 = loadImage("out3.gif");
 		
 		Timer t=new Timer(time_speed,this);
 		t.start();
@@ -401,6 +371,35 @@ class JPDemo extends JPanel implements ActionListener,KeyListener
 	}
 	public void keyTyped(KeyEvent e)
 	{}
+	
+	private Image loadImage(String filename)
+	{
+		try
+		{
+			java.net.URL url = getClass().getResource("/" + filename);
+			if(url != null)
+			{
+				return new ImageIcon(url).getImage();
+			}
+		}
+		catch(Exception e)
+		{
+			System.err.println("Error loading resource via classloader: " + filename);
+		}
+		try
+		{
+			java.io.File file = new java.io.File(filename);
+			if(file.exists())
+			{
+				return new ImageIcon(filename).getImage();
+			}
+		}
+		catch(Exception e)
+		{
+			System.err.println("Error loading resource via file: " + filename);
+		}
+		return null;
+	}
 }
 class snake
 {
